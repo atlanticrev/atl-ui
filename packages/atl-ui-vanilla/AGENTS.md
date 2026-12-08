@@ -10,7 +10,7 @@
 
 ## Critical Invariants
 
-- Use light DOM and browser APIs; do not add React, a renderer, Virtual DOM, or Shadow DOM.
+- Use light DOM and browser APIs; do not add a renderer, Virtual DOM, or Shadow DOM.
 - Do not auto-register elements from individual component or package-root entrypoints.
 - Keep every `define*` function idempotent and safe to call outside a browser.
 - Preserve authored nodes unless the component explicitly owns them.

@@ -6,16 +6,12 @@ auto-registration, Shadow DOM, renderer или Virtual DOM.
 ## Установка
 
 ```bash
-npm install @atlanticrev/atl-ui-vanilla
+npm install --save-exact @atlanticrev/atl-ui-vanilla@0.8.0
 ```
 
-Пакет публикуется в GitHub Packages. Для установки настройте registry для scope `@atlanticrev` и передайте
-токен через окружение, не сохраняя его значение в репозитории:
-
-```ini
-@atlanticrev:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
+Пакет устанавливается из GitHub Packages. В проектном `.npmrc` нужен только mapping
+`@atlanticrev:registry=https://npm.pkg.github.com`. Classic PAT с `read:packages` и доступом к пакету
+храните один раз в пользовательском `~/.npmrc`; токен не должен попадать в репозиторий.
 
 ## Рекомендуемое подключение
 
@@ -203,7 +199,7 @@ document.querySelector('alt-toast-region').push({
 
 ## Визуальная проверка
 
-Чистая HTML/TypeScript-витрина не использует React или Storybook runtime:
+HTML/TypeScript-витрина работает через Vite без отдельного renderer:
 
 ```sh
 npm run demo --workspace @atlanticrev/atl-ui-vanilla
@@ -215,7 +211,7 @@ npm run demo --workspace @atlanticrev/atl-ui-vanilla
 npm run storybook --workspace @atlanticrev/atl-ui-vanilla
 ```
 
-Каталог откроется на `/storybook.html`. В нём есть поиск, навигация, light/dark theme и раскрываемый
+Каталог доступен на `/storybook.html`; команда не открывает браузер автоматически. В нём есть поиск, навигация, light/dark theme и раскрываемый
 HTML каждого примера.
 
 Пилот доступен на `/`, showcase компонентов — на `/components.html`.
@@ -242,12 +238,11 @@ npm run verify:vanilla:consumer
 vanilla через `npm run format --workspace @atlanticrev/atl-ui-vanilla` и автоматически запускается для
 staged-файлов перед коммитом.
 
-Для установки dev dependencies задайте `GITHUB_TOKEN` в том же shell, где запускается npm. Нужен
-GitHub PAT classic с `read:packages` и доступом к `atlanticrev/atl-formatter`; fine-grained PAT для
-GitHub Packages npm registry не поддерживается.
+ATL dev dependencies устанавливаются из GitHub Packages с тем же пользовательским npm config. В GitHub Actions
+используется встроенный `GITHUB_TOKEN` с `packages: read` и доступом workflow к пакету formatter.
 
-Публикация выполняется вручную командой `npm run publish:vanilla` из корня репозитория. Команда требует
-classic PAT с `read:packages` и `write:packages`, проверяет release state и не сохраняет токен. Полная
+Публикация выполняется вручную командой `npm run publish:vanilla` из корня репозитория. Команда проверяет
+авторизацию GitHub Packages и release state. Полная
 инструкция: [`docs/releasing.md`](docs/releasing.md).
 
 Полный browser- и accessibility-набор запускается в Chromium, Firefox и WebKit:
@@ -259,5 +254,5 @@ npm run test:browser --workspace @atlanticrev/atl-ui-vanilla
 Архитектура, аудит и порядок миграции описаны в `docs/`.
 Поддерживаемые компоненты, custom elements, entry points, CSS и инфраструктурные exports перечислены в
 [`docs/public-api.md`](docs/public-api.md). Актуальный межпакетный план ведётся в корневом
-[`VANILLA_PRODUCT_PLAN.md`](../../VANILLA_PRODUCT_PLAN.md). Изменения релиза `0.7.0` перечислены в
-[`docs/releases/0.7.0.md`](docs/releases/0.7.0.md).
+[`VANILLA_PRODUCT_PLAN.md`](../../VANILLA_PRODUCT_PLAN.md). Изменения релиза `0.8.0` перечислены в
+[`docs/releases/0.8.0.md`](docs/releases/0.8.0.md).

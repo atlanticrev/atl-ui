@@ -3,17 +3,17 @@
 Эти компоненты не регистрируют custom elements: браузер уже реализует нужные semantics, keyboard и forms.
 Приложение владеет их разметкой, а пакет даёт namespaced CSS-контракт.
 
-| React component | Native contract | State contract |
+| UI-компонент | Native contract | State contract |
 |---|---|---|
-| `AtlButton` | `button.alt-button` или `a.alt-button` | `data-variant`, `data-tone`, `data-size` |
-| `AtlCard` | `article.alt-card` или `section.alt-card` | `data-variant="flat|soft"` |
-| `AtlBreadcrumbs` | `nav.alt-breadcrumbs > ol.alt-breadcrumbs__list` | `aria-current="page"` |
-| `AtlCheckbox` | `label.alt-checkbox > input[type=checkbox].alt-checkbox__control` | Native control state |
-| `AtlRadioButton` | `label.alt-radio > input[type=radio].alt-radio__control` | Native grouping/state |
-| `AtlSwitcher` | `label.alt-switcher > input[type=checkbox].alt-switcher__control` | `role="switch"` |
-| `AtlChip` | `span.alt-chip`, actionable `button.alt-chip` и optional `button.alt-button.alt-chip__remove` | `data-size`, `data-variant` |
-| `AtlSkeleton` | `.alt-skeleton` или `.alt-skeleton-host` | shape или `aria-busy` |
-| `AtlSidebar` | `aside.alt-sidebar` с native links/buttons | `data-collapsed`, `aria-current` |
+| Button | `button.alt-button` или `a.alt-button` | `data-variant`, `data-tone`, `data-size` |
+| Card | `article.alt-card` или `section.alt-card` | `data-variant="flat|soft"` |
+| Breadcrumbs | `nav.alt-breadcrumbs > ol.alt-breadcrumbs__list` | `aria-current="page"` |
+| Checkbox | `label.alt-checkbox > input[type=checkbox].alt-checkbox__control` | Native control state |
+| Radio | `label.alt-radio > input[type=radio].alt-radio__control` | Native grouping/state |
+| Switcher | `label.alt-switcher > input[type=checkbox].alt-switcher__control` | `role="switch"` |
+| Chip | `span.alt-chip`, actionable `button.alt-chip` и optional `button.alt-button.alt-chip__remove` | `data-size`, `data-variant` |
+| Skeleton | `.alt-skeleton` или `.alt-skeleton-host` | shape или `aria-busy` |
+| Sidebar | `aside.alt-sidebar` с native links/buttons | `data-collapsed`, `aria-current` |
 
 ## Form controls
 

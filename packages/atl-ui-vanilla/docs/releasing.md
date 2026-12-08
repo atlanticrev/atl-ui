@@ -7,27 +7,36 @@
 
 Команда `npm run publish:vanilla`:
 
-1. требует `GITHUB_TOKEN`, но не печатает и не сохраняет его;
-2. проверяет registry, совпадение версии пакета и публичной константы;
-3. разрешает публикацию только из чистой ветки `main`, совпадающей с локальным `origin/main`;
-4. проверяет авторизацию и отсутствие этой версии в GitHub Packages;
-5. запускает полный vanilla gate и установку tarball в чистый consumer project;
-6. публикует workspace `@atlanticrev/atl-ui-vanilla`.
+1. проверяет GitHub registry, совпадение версии пакета и публичной константы;
+2. разрешает публикацию только из чистой ветки `main`, совпадающей с локальным `origin/main`;
+3. проверяет авторизацию и отсутствие этой версии в GitHub Packages;
+4. запускает полный vanilla gate и установку tarball в чистый consumer project;
+5. публикует workspace `@atlanticrev/atl-ui-vanilla`.
 
-## Подготовка токена
+## Подготовка доступа
 
-Нужен GitHub personal access token classic со scope `read:packages` и `write:packages`. Аккаунт владельца
-токена должен иметь write-доступ к пакету и репозиторию. Fine-grained PAT для GitHub Packages npm registry
-не поддерживается. Требования сверены с официальной документацией GitHub по
-[npm registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)
-и [package permissions](https://docs.github.com/en/packages/learn-github-packages/about-permissions-for-github-packages).
+Для локальной публикации нужен GitHub personal access token (classic) со scopes `read:packages` и
+`write:packages`, а также write-доступ к пакету и репозиторию. Один раз настройте его в пользовательском
+`~/.npmrc`; проектный `.npmrc` содержит только mapping registry и не переопределяет пользовательский токен.
+Не вставляйте токен в команду или отслеживаемые файлы. Проверьте, что visibility пакета в GitHub — private.
 
-Не вставляйте токен прямо в команду: так он может попасть в историю shell. Считайте его скрыто в переменную
-окружения:
+Для входа используйте интерактивную команду и введите PAT как пароль:
 
 ```bash
-read -s GITHUB_TOKEN
-export GITHUB_TOKEN
+npm login --scope=@atlanticrev --auth-type=legacy --registry=https://npm.pkg.github.com
+```
+
+Workflow проверки использует встроенный `GITHUB_TOKEN` с `packages: read`; дайте репозиторию доступ к
+пакету `@atlanticrev/atl-formatter`: в настройках пакета откройте `Manage Actions access` → `Add repository`
+и выберите **Read**. Для publishing workflow так же добавьте source repository к публикуемому пакету с
+правами **Write**; дополнительно нужны `packages: write` и `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}`
+после `actions/setup-node` с GitHub registry. Одних workflow permissions для существующего пакета недостаточно.
+Токен только с `read:packages` подходит для установки и проверок, но не для локальной публикации.
+
+Проверьте текущую авторизацию:
+
+```bash
+npm whoami --registry=https://npm.pkg.github.com
 ```
 
 ## Выпуск
@@ -45,10 +54,9 @@ git pull --ff-only origin main
 npm run publish:vanilla
 ```
 
-После успешной публикации удалите токен из окружения и зафиксируйте release commit тегом:
+После успешной публикации зафиксируйте release commit тегом:
 
 ```bash
-unset GITHUB_TOKEN
 git tag -a atl-ui-vanilla-v0.8.0 -m "@atlanticrev/atl-ui-vanilla 0.8.0"
 git push origin atl-ui-vanilla-v0.8.0
 ```

@@ -1,7 +1,7 @@
 # Alert
 
 `<alt-alert>` показывает inline-feedback без прерывания работы пользователя. API повторяет основные
-возможности MUI Alert, но использует light DOM, browser events и обычные `Node` вместо React props.
+возможности MUI Alert, но использует light DOM, browser events и обычные `Node` properties.
 
 ## Подключение
 

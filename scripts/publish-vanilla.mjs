@@ -32,10 +32,6 @@ const run = (command, args, options = {}) => {
 	return result;
 };
 
-if (!process.env.GITHUB_TOKEN?.trim()) {
-	fail('GITHUB_TOKEN is required; use a classic PAT with read:packages and write:packages.');
-}
-
 if (registry !== 'https://npm.pkg.github.com') {
 	fail(`unexpected publish registry: ${registry ?? 'missing'}`);
 }
@@ -87,4 +83,10 @@ run('npm', ['run', 'release:vanilla:check']);
 
 // The release gate ends with a fresh build and a packed-consumer check. Skip duplicate lifecycle scripts here;
 // direct npm publish calls still retain the package-level prepublishOnly safeguard.
-run('npm', ['publish', '--ignore-scripts', '--workspace', packageJson.name]);
+const publication = run('npm', ['publish', '--ignore-scripts', '--workspace', packageJson.name, `--registry=${registry}`], {
+	allowFailure: true,
+});
+
+if (publication.status !== 0) {
+	fail('publishing failed; use a classic PAT with write:packages and package write access');
+}

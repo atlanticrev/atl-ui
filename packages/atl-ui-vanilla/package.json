@@ -149,7 +149,7 @@
 		"lint": "biome lint .",
 		"prepack": "npm run build",
 		"prepublishOnly": "npm run verify",
-		"storybook": "vite demo --config demo/vite.config.ts --host 127.0.0.1 --open /storybook.html",
+		"storybook": "vite demo --config demo/vite.config.ts --host 127.0.0.1",
 		"storybook:build": "npm run demo:build",
 		"storybook:test": "vite demo --config demo/vite.config.ts --host 127.0.0.1 --port 4175 --strictPort",
 		"test": "vitest run --config vitest.config.ts tests",

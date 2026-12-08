@@ -1,7 +1,7 @@
 # Select и Autocomplete
 
 Оба компонента используют light DOM, общий отменяемый open-state и настоящий `<select>` для участия
-в обычной форме. Shadow DOM, React и runtime renderer не используются.
+в обычной форме. Shadow DOM и runtime renderer не используются.
 
 ## Composition
 

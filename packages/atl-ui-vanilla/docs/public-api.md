@@ -98,7 +98,7 @@ Dropdown и поэтому не имеет отдельного ключа в р
   text через `text`, а Collapse анимирует пользовательское переключение authored `<details>`.
 - CSS selectors, `--alt-*` tokens, attributes и `alt-*` events считаются consumer-facing API, если они
   описаны в package docs.
-- ReactNode, arbitrary render callbacks, virtualization, routing и application state не входят в vanilla
+- Arbitrary render callbacks, virtualization, routing и application state не входят в vanilla
   API.
 
 Release gate `npm run verify:vanilla:consumer` подтверждает установку tarball в чистый проект, все точечные

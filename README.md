@@ -1,20 +1,16 @@
 # ATL UI
 
-Репозиторий содержит две независимо подключаемые UI-библиотеки Atlantic Rev:
+`@atlanticrev/atl-ui-vanilla` — UI-библиотека Atlantic Rev на light DOM Web Components и native CSS recipes.
+У пакета ноль runtime dependencies. Корень репозитория — приватный workspace для разработки, проверок и
+выпуска; устанавливаемый пакет находится в `packages/atl-ui-vanilla/`.
 
-| Пакет | Назначение | Runtime-контракт |
-|---|---|---|
-| `@atlanticrev/atl-ui` | React-компоненты и headless forms | React 18 или 19 как peer dependency |
-| `@atlanticrev/atl-ui-vanilla` | Light DOM Web Components и native CSS recipes | Ноль runtime dependencies |
-
-Vanilla-пакет не зависит от React и не является скрытой частью React-сборки. Его актуальный продуктовый
-план находится в [`VANILLA_PRODUCT_PLAN.md`](VANILLA_PRODUCT_PLAN.md), а поддерживаемый API — в
-[`packages/atl-ui-vanilla/docs/public-api.md`](packages/atl-ui-vanilla/docs/public-api.md).
+Актуальный продуктовый план: [`VANILLA_PRODUCT_PLAN.md`](VANILLA_PRODUCT_PLAN.md).
+Публичный контракт: [`public-api.md`](packages/atl-ui-vanilla/docs/public-api.md).
 
 ## Vanilla Web Components
 
 ```bash
-npm install @atlanticrev/atl-ui-vanilla
+npm install --save-exact @atlanticrev/atl-ui-vanilla@0.8.0
 ```
 
 Для production-приложения подключайте только нужные entry points:
@@ -42,260 +38,79 @@ defineAltTextarea();
 Пакет предоставляет 22 категории managed/behavioral компонентов, 12 native CSS recipes, все варианты
 календаря и range picker, Drawer/Sheet, а также общий top-layer overlay-механизм. Imports безопасны при SSR
 и не регистрируют custom elements автоматически. Полная инструкция находится в
-[`packages/atl-ui-vanilla/README.md`](packages/atl-ui-vanilla/README.md); изменения релиза `0.7.0` — в
-[`release notes`](packages/atl-ui-vanilla/docs/releases/0.7.0.md).
+[`packages/atl-ui-vanilla/README.md`](packages/atl-ui-vanilla/README.md); изменения релиза `0.8.0` — в
+[`release notes`](packages/atl-ui-vanilla/docs/releases/0.8.0.md).
 
-## React CSS entrypoints
+## Стили и темы
 
-The package ships with three CSS files:
+- `@atlanticrev/atl-ui-vanilla/core.css` — default tokens `--alt-*`.
+- `@atlanticrev/atl-ui-vanilla/theme.css` — базовые стили и component recipes.
+- `@atlanticrev/atl-ui-vanilla/default.css` — оба слоя одним импортом.
 
-- `@atlanticrev/atl-ui/core.css` - required structural styles for all components
-- `@atlanticrev/atl-ui/theme.css` - default `--atl-*` design tokens
-- `@atlanticrev/atl-ui/default.css` - convenience bundle that includes both `core.css` and `theme.css`
+Для своей темы задайте semantic tokens и подключите component recipes:
 
-Public package surface:
-
-```text
-@atlanticrev/atl-ui
-@atlanticrev/atl-ui/forms
-@atlanticrev/atl-ui/core.css
-@atlanticrev/atl-ui/theme.css
-@atlanticrev/atl-ui/default.css
+```ts
+import './brand-tokens.css';
+import '@atlanticrev/atl-ui-vanilla/theme.css';
 ```
 
-## Install React package
+Для частичного переопределения подключите `default.css`, затем свой stylesheet с документированными
+`--alt-*` tokens и component variables. Сохраняйте порядок cascade layers `alt.reset`, `alt.tokens`,
+`alt.components`, `alt.utilities`, `alt.overrides`. Не копируйте внутренние SCSS-файлы в приложение.
+
+## GitHub Packages access
+
+The supported vanilla package is distributed through GitHub Packages. Consuming projects need this `.npmrc` mapping:
+
+```ini
+@atlanticrev:registry=https://npm.pkg.github.com
+```
+
+Authenticate once with a GitHub personal access token (classic) with `read:packages` and package access:
 
 ```bash
-npm install @atlanticrev/atl-ui
+npm login --scope=@atlanticrev --auth-type=legacy --registry=https://npm.pkg.github.com
 ```
 
-Supported host versions: React 18 and React 19.
+Keep the token in your user-level `~/.npmrc`, outside repositories. GitHub Actions uses `GITHUB_TOKEN`
+with `packages: read`, package access, and `NODE_AUTH_TOKEN` configured by `actions/setup-node`. Pin exact versions.
+For existing packages, grant each consuming or verification repository **Read** access in GitHub package settings
+under `Manage Actions access` → `Add repository`. A future publishing workflow needs **Write** access there
+as well as `packages: write`; its workflow permission alone does not grant access to an existing package.
 
-If you install from GitHub Packages, make sure your npm auth is configured for the `@atlanticrev` scope.
+## Разработка и каталог
 
-## Usage
-
-For the default experience, import the bundled stylesheet once in your app entry point:
-
-```ts
-import '@atlanticrev/atl-ui/default.css';
-```
-
-Then use components:
-
-```tsx
-import {
-	AtlButton,
-	AtlInput,
-} from '@atlanticrev/atl-ui';
-
-export const Example = () => {
-	return (
-		<div>
-			<AtlButton variant="filled">Save</AtlButton>
-			<AtlInput label="Project name" testId="project-name" value="Operations Console" onChange={() => {}} />
-		</div>
-	);
-};
-```
-
-## Custom theme setup
-
-If you want to fully control the visual language, import the structural layer and provide your own theme file:
-
-```ts
-import '@atlanticrev/atl-ui/core.css';
-import './brand-theme.css';
-```
-
-You can also start from the built-in tokens and override only part of them:
-
-```ts
-import '@atlanticrev/atl-ui/core.css';
-import '@atlanticrev/atl-ui/theme.css';
-import './brand-overrides.css';
-```
-
-Example `brand-theme.css`:
-
-```css
-:root {
-  --atl-font-sans: 'Suisse Intl', 'Helvetica Neue', Arial, sans-serif;
-
-  --atl-color-bg: #f4f3ef;
-  --atl-color-surface: #ffffff;
-  --atl-color-surface-soft: #f7f6f2;
-  --atl-color-surface-muted: #eceae4;
-  --atl-color-surface-strong: #e0ddd6;
-  --atl-color-ink: #111111;
-  --atl-color-ink-muted: #5f5b54;
-  --atl-color-border: #d5d0c8;
-  --atl-color-border-strong: #8d877f;
-  --atl-color-accent: #111111;
-  --atl-color-accent-muted: #e9e5dd;
-  --atl-color-accent-ink: #ffffff;
-
-  --atl-radius-xs: 4px;
-  --atl-radius-sm: 8px;
-  --atl-radius-md: 12px;
-  --atl-radius-lg: 16px;
-  --atl-radius-full: 9999px;
-
-  --atl-shadow-sm: none;
-  --atl-shadow-md: 0 12px 32px rgb(17 17 17 / 0.08);
-  --atl-shadow-lg: 0 24px 56px rgb(17 17 17 / 0.14);
-}
-
-[data-theme='dark'] {
-  --atl-color-bg: #0e0e0e;
-  --atl-color-surface: #171717;
-  --atl-color-surface-soft: #1d1d1d;
-  --atl-color-surface-muted: #242424;
-  --atl-color-surface-strong: #2e2e2e;
-  --atl-color-ink: #f3f3f3;
-  --atl-color-ink-muted: #b7b7b7;
-  --atl-color-border: #3a3a3a;
-  --atl-color-border-strong: #5d5d5d;
-  --atl-color-accent: #f3f3f3;
-  --atl-color-accent-muted: #2a2a2a;
-  --atl-color-accent-ink: #111111;
-}
-```
-
-## Public theming contract
-
-Consumers should not copy or replace the library SCSS source files.
-
-The intended customization order is:
-
-1. Override semantic tokens such as `--atl-color-*`, `--atl-type-*`, `--atl-radius-*`, and `--atl-shadow-*`
-2. Use documented component-scoped variables like `--atl-modal-width`, `--atl-avatar-*`, and `--atl-input-*`
-3. Override stable library selectors such as `.atl-button`, `.atl-button--filled`,
-   `.atl-input__root`, or `.atl-tabs__tab` only when token overrides are not enough
-
-`core.css` is the stable structural layer.
-`theme.css` is only a default theme implementation.
-
-## Forms
-
-The package also ships a headless forms module:
-
-```ts
-import {
-	AtlFormProvider,
-	useAtlField,
-	useAtlForm,
-	useAtlFormState,
-} from '@atlanticrev/atl-ui/forms';
-```
-
-Minimal example:
-
-```tsx
-import { AtlButton, AtlInput } from '@atlanticrev/atl-ui';
-import {
-	AtlFormProvider,
-	useAtlField,
-	useAtlForm,
-	useAtlFormState,
-} from '@atlanticrev/atl-ui/forms';
-
-type LoginForm = {
-	email: string;
-};
-
-const EmailField = () => {
-	const email = useAtlField<LoginForm>('email');
-
-	return (
-		<AtlInput
-			helperText={email.message}
-			label="Email"
-			status={email.invalid ? 'error' : 'default'}
-			value={String(email.value ?? '')}
-			onBlur={email.onBlur}
-			onChange={(value) => email.setValue(value)}
-		/>
-	);
-};
-
-export const LoginFormView = () => {
-	const form = useAtlForm<LoginForm>({
-		defaultValues: {
-			email: '',
-		},
-	});
-	const isSubmitting = useAtlFormState(form, (state) => state.isSubmitting);
-
-	return (
-		<AtlFormProvider form={form}>
-			<form onSubmit={form.handleSubmit(async (values) => console.log(values))}>
-				<EmailField />
-				<AtlButton disabled={isSubmitting} type="submit">
-					Submit
-				</AtlButton>
-			</form>
-		</AtlFormProvider>
-	);
-};
-```
-
-Included in `@atlanticrev/atl-ui/forms`:
-
-- `useAtlForm`
-- `AtlFormProvider`
-- `useAtlField`
-- `useAtlWatch`
-- `useAtlFormState`
-- `AtlController`
-- bindings for `AtlInput`, `AtlSelect`, `AtlCheckbox`, `AtlSwitcher`, `AtlAutocomplete`, and `AtlRadioButton`
-- runtime/SDUI helpers via `AtlRuntimeForm`, runtime schema types, and `createRuntimeResolver`
-- optional `createZodResolver` adapter without coupling the core store to Zod
-
-## Button variants
-
-Supported button variants:
-
-- `filled`
-- `tonal`
-- `outlined`
-- `text`
-- `elevated`
-- `danger`
-
-## Scripts
-
-Development uses Node `24.18.0`. Run `nvm install` once and `nvm use` when entering the repository before
-installing dependencies or running scripts; npm will reject unsupported development runtimes.
-
-- `npm run build`
-- `npm run lint`
-- `npm run format:fix` — safe Biome fixes/formatting, then `atl-formatter` for the vanilla package
-- `npm run typecheck`
-- `npm run storybook`
-- `npm run build-storybook`
-- `npm run release:patch`
-- `npm run release:vanilla:check`
-- `npm run publish:vanilla` — ручная публикация vanilla-пакета после проверки release gate
-
-The same `format:fix` pipeline runs automatically for staged code and style files before every commit.
-
-## React release
-
-Safe release flow:
+Рекомендуемый Node указан в `.nvmrc`. Запустите `nvm install` и `nvm use`, затем `npm ci`.
+Development runtime должен удовлетворять `package.json#devEngines`.
 
 ```bash
-npm run release:patch
+npm run storybook
 ```
 
-It runs:
+Команда запускает существующий HTML/TypeScript-каталог через Vite. После запуска откройте напечатанный
+localhost URL с `/storybook.html`; браузер автоматически не открывается. Поиск, темы, варианты компонентов
+и HTML примеров доступны в каталоге. Пилот находится на `/`, showcase — на `/components.html`.
 
-1. `lint`
-2. `typecheck`
-3. `build`
-4. `npm version patch`
-5. `npm publish`
+| Команда | Назначение |
+|---|---|
+| `npm run dev` | Vite demo |
+| `npm run build` | JS, declarations и три CSS entry points пакета |
+| `npm run lint` | Biome lint workspace |
+| `npm run format:fix` | Biome fixes/formatting и package formatter |
+| `npm run typecheck` | Проверка package TypeScript |
+| `npm test` | Package unit tests |
+| `npm run test:watch` | Package unit tests в watch mode |
+| `npm run build-storybook` | Production build demo и каталога |
+| `npm run verify:vanilla` | Полный quality gate, включая browser engines |
+| `npm run verify:vanilla:consumer` | Tarball exports, SSR safety, зависимости и tree shaking |
+| `npm run release:vanilla:check` | Полный release gate |
+| `npm run publish:vanilla` | Ручная публикация после release gate |
 
-Vanilla-пакет выпускается отдельно. Подробная безопасная инструкция находится в
-[`packages/atl-ui-vanilla/docs/releasing.md`](packages/atl-ui-vanilla/docs/releasing.md); автоматической
-публикации по тегу нет.
+`format:fix` также запускается для staged-файлов перед коммитом. Корневые `build`, `typecheck`, `test`,
+`dev` и `storybook` делегируют команды vanilla workspace.
+
+## Выпуск
+
+Публикуется только `@atlanticrev/atl-ui-vanilla`; root workspace остаётся приватным.
+Существующие правила авторизации, чистой ветки `main` и проверки версии описаны в
+[`releasing.md`](packages/atl-ui-vanilla/docs/releasing.md). Автоматической публикации по тегу нет.

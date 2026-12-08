@@ -4,7 +4,7 @@
 
 Массовый перенос компонентов завершён. Каталог содержит 34 поддерживаемые позиции: 22 категории managed
 или behavioral компонентов и 12 native CSS recipes. Полный список и публичные entry points зафиксированы в
-[`public-api.md`](public-api.md), соответствие React и vanilla — в
+[`public-api.md`](public-api.md), матрица UI-контрактов — в
 [`migration-matrix.md`](migration-matrix.md).
 
 Завершены:
@@ -27,14 +27,14 @@
 - зафиксировать реальные пробелы API до миграции следующих экранов.
 
 После интеграции нужно измерить production JS/CSS, tree shaking, parse/evaluate, long tasks, memory и Web
-Vitals, а затем сравнить эквивалентные React- и vanilla-сценарии.
+Vitals, а затем сравнить одинаковый экран до и после подключения библиотеки.
 
 ## Принципы дальнейшей работы
 
 - Новые компоненты добавляются только под подтверждённую потребность приложения.
-- React-пакет сохраняется без breaking changes.
-- Полная автоматическая parity React и vanilla не требуется.
-- ReactNode/render callback API не переносится в string attributes.
+- Публичные package contracts сохраняют обратную совместимость.
+- Новые API проверяются на native browser semantics и существующие потребительские сценарии.
+- Произвольный rendering не сериализуется в string attributes; приложение владеет своей разметкой.
 - Editable и virtualized data grids остаются ответственностью приложения.
 - Vanilla-пакет сохраняет zero-runtime-dependency, light DOM и независимые SSR-safe entry points.
 

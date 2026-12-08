@@ -20,9 +20,6 @@
 	},
 	"linter": {
 		"enabled": true,
-		"domains": {
-			"react": "all"
-		},
 		"rules": {
 			"recommended": true,
 			"correctness": {
@@ -40,18 +37,6 @@
 					"options": {}
 				},
 				"noUnusedFunctionParameters": "error",
-				"useHookAtTopLevel": "error",
-				"useExhaustiveDependencies": {
-					"level": "warn",
-					"options": {
-						"hooks": [
-							{
-								"name": "useAppDispatch",
-								"stableResult": true
-							}
-						]
-					}
-				},
 				"useUniqueElementIds": {
 					"level": "error",
 					"options": {
@@ -135,19 +120,10 @@
 			},
 			"suspicious": {
 				"noConsole": "warn",
-				"noExplicitAny": "error",
-				"noArrayIndexKey": "error"
+				"noExplicitAny": "error"
 			}
 		},
-		"includes": [
-			"src/**/*.{js,jsx,ts,tsx,css,scss}",
-			"packages/**/*.{js,jsx,ts,tsx,css,scss}",
-			"next.config.{js,mjs,ts}",
-			"vitest.config.ts",
-			"next-env.d.ts",
-			"!export/*",
-			"!node_modules/*"
-		]
+		"includes": ["packages/**/*.{js,ts,css,scss}", "!node_modules/*"]
 	},
 	"javascript": {
 		"formatter": {
@@ -189,7 +165,6 @@
 						"groups": [
 							[":BUN:", ":NODE:"],
 							":BLANK_LINE:",
-							["react", "preact", "preact-*"],
 							[":PACKAGE:", "!@/**"],
 							":BLANK_LINE:",
 							["@/**"],
