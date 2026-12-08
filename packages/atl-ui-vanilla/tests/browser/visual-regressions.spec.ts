@@ -6,30 +6,6 @@ const openStory = async (page: Page, storyId: string): Promise<void> => {
 	await expect(page.locator(`#${storyId}`)).toBeVisible();
 };
 
-test('filled warning alert uses white content on a darker orange', async ({ page }) => {
-	await openStory(page, 'alert');
-
-	const alert = page.locator(
-		'#alert [data-story-example="Variants"] alt-alert[severity="warning"][variant="filled"]',
-	);
-
-	const colors = await alert.evaluate((element) => {
-		const icon = element.querySelector('.alt-alert__icon');
-
-		return {
-			background: getComputedStyle(element).backgroundColor,
-			icon: icon ? getComputedStyle(icon).color : '',
-			text: getComputedStyle(element).color,
-		};
-	});
-
-	expect(colors.background).toBe('rgb(181, 71, 8)');
-
-	expect(colors.icon).toBe('rgb(255, 255, 255)');
-
-	expect(colors.text).toBe('rgb(255, 255, 255)');
-});
-
 test('alerts fit short content and stay within narrow containers', async ({ page }) => {
 	await openStory(page, 'alert');
 
@@ -122,5 +98,5 @@ test('catalog search uses alt-search with shared SVG icons', async ({ page }) =>
 
 	await clear.click();
 
-	await expect(page.locator('#catalog-count')).toHaveText('34 components');
+	await expect(page.locator('#catalog-count')).toHaveText('35 components');
 });

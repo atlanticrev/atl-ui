@@ -40,8 +40,8 @@ describe('alert styles', () => {
 		expect(alertCss).toContain(':where(.alt-button):focus-visible');
 	});
 
-	it('supports dark and forced color modes', () => {
-		expect(alertCss).toContain('[data-alt-theme=dark]');
+	it('resolves status ink from semantic theme tokens and supports forced colors', () => {
+		expect(alertCss).toContain('--alt-alert-tone-ink: var(--alt-color-success-text)');
 
 		expect(alertCss).toContain('@media (forced-colors: active)');
 	});

@@ -30,10 +30,12 @@ import { switcherStory } from './switcher.story';
 import { tableStory } from './table.story';
 import { tabsStory } from './tabs.story';
 import { textareaStory } from './textarea.story';
+import { themeStory } from './theme.story';
 import { toastStory } from './toast.story';
 import { tooltipStory } from './tooltip.story';
 
 export const stories = [
+	themeStory,
 	alertStory,
 	buttonStory,
 	cardStory,

@@ -33,6 +33,7 @@
   .alt-progress__label,
   .alt-progress__value {
     font: var(--alt-type-label-md);
+    font-variant-numeric: tabular-nums;
   }
 
   .alt-progress__label {

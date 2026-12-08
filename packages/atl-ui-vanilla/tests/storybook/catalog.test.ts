@@ -41,7 +41,7 @@ describe('component storybook catalog', () => {
 	it('contains one uniquely addressable story for every supported component', () => {
 		const ids = stories.map((story) => story.id);
 
-		expect(stories).toHaveLength(34);
+		expect(stories).toHaveLength(35);
 
 		expect(new Set(ids).size).toBe(ids.length);
 
@@ -128,5 +128,19 @@ describe('component storybook catalog', () => {
 		expect(document.documentElement.dataset.altTheme).toBe('dark');
 
 		expect(getElement('#catalog-theme').textContent).toBe('Light theme');
+	});
+
+	it('starts from the default dark theme without an authored theme attribute', () => {
+		delete document.documentElement.dataset.altTheme;
+
+		bindCatalogControls();
+
+		expect(getElement('#catalog-theme').textContent).toBe('Light theme');
+
+		getElement<HTMLButtonElement>('#catalog-theme').click();
+
+		expect(document.documentElement.dataset.altTheme).toBe('light');
+
+		expect(getElement('#catalog-theme').textContent).toBe('Dark theme');
 	});
 });

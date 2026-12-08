@@ -38,14 +38,21 @@ export const bindCatalogControls = (): void => {
 
 	const themeButton = findElement<HTMLButtonElement>(document, '#catalog-theme');
 
+	const currentTheme = (): string =>
+		document.documentElement.dataset.altTheme ?? document.documentElement.dataset.theme ?? 'dark';
+
+	const updateThemeLabel = (): void => {
+		themeButton.textContent = currentTheme() === 'light' ? 'Dark theme' : 'Light theme';
+	};
+
+	updateThemeLabel();
+
 	search.addEventListener('alt-input', () => updateVisibleStories(search.value));
 
 	themeButton.addEventListener('click', () => {
-		const dark = document.documentElement.dataset.altTheme !== 'dark';
+		document.documentElement.dataset.altTheme = currentTheme() === 'light' ? 'dark' : 'light';
 
-		document.documentElement.dataset.altTheme = dark ? 'dark' : 'light';
-
-		themeButton.textContent = dark ? 'Light theme' : 'Dark theme';
+		updateThemeLabel();
 	});
 
 	updateVisibleStories('');

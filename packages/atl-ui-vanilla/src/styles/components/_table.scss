@@ -19,6 +19,7 @@
   }
 
   :where(.alt-simple-table__table) {
+    font-variant-numeric: tabular-nums;
     width: 100%;
     min-width: var(--alt-table-min-width, max(100%, var(--alt-table-computed-min-width, 560px)));
     border-collapse: collapse;

@@ -62,7 +62,17 @@ test('Atomic Skeleton uses the system radius by default', async ({ page }) => {
 
 	const skeleton = page.locator('.alt-skeleton:not([data-shape])').first();
 
-	expect(await skeleton.evaluate((element) => getComputedStyle(element).borderRadius)).toBe('10px');
+	const radius = await skeleton.evaluate((element) => {
+		const style = getComputedStyle(element);
+
+		return { actual: style.borderRadius, token: style.getPropertyValue('--alt-radius-sm').trim() };
+	});
+
+	expect(radius.actual).toBe(radius.token);
+
+	await skeleton.evaluate((element) => element.style.setProperty('--alt-radius-sm', '14px'));
+
+	await expect(skeleton).toHaveCSS('border-radius', '14px');
 });
 
 test('Skeleton Host removes content from focus while loading', async ({ page }) => {

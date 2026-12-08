@@ -11,14 +11,14 @@ const componentRoot = join(packageRoot, 'src/styles/components');
 const compileComponent = (name: string): string => compile(join(componentRoot, `_${name}.scss`)).css;
 
 describe('visual regression contracts', () => {
-	it('uses readable white ink on the darker filled warning surface', () => {
+	it('resolves warning fill and ink through the selected theme palette', () => {
 		const tones = compileComponent('alert-tones');
 
 		const variants = compileComponent('alert-variants');
 
-		expect(tones).toContain('--alt-alert-warning-filled-bg: #b54708');
+		expect(tones).toContain('--alt-alert-filled-bg: var(--alt-alert-warning-filled-bg, #b54708)');
 
-		expect(tones).toContain('--alt-alert-warning-filled-ink: #ffffff');
+		expect(tones).toContain('--alt-alert-filled-ink: var(--alt-alert-warning-filled-ink, #ffffff)');
 
 		expect(variants).toContain('--alt-alert-state-bg: var(--alt-alert-filled-bg)');
 	});

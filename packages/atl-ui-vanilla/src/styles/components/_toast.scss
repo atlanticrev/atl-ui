@@ -53,7 +53,7 @@
   }
 
   .alt-toast[data-status='success'] {
-    --alt-toast-status-color: var(--alt-color-success);
+    --alt-toast-status-color: var(--alt-toast-success-color, var(--alt-color-success));
   }
 
   .alt-toast[data-status='warning'] {
@@ -61,7 +61,7 @@
   }
 
   .alt-toast[data-status='error'] {
-    --alt-toast-status-color: var(--alt-color-danger);
+    --alt-toast-status-color: var(--alt-toast-error-color, var(--alt-color-danger));
   }
 
 	.alt-toast__icon {

@@ -43,7 +43,7 @@
     place-content: center;
     width: 38px;
     height: 38px;
-    border-radius: 12px;
+    border-radius: var(--alt-radius-sm);
     background: var(--alt-color-accent);
     color: var(--alt-color-accent-ink);
     font: var(--alt-type-title-lg);
@@ -61,7 +61,7 @@
 
   .alt-catalog-search .alt-search__root {
     min-height: 40px;
-    border-radius: var(--alt-radius-full);
+    border-radius: var(--alt-radius-sm);
     box-shadow: none;
   }
 

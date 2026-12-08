@@ -76,7 +76,7 @@
 
   :where(.alt-button):focus-visible {
     outline: 0;
-    box-shadow: var(--alt-button-state-shadow, var(--alt-button-shadow)), var(--alt-focus-ring);
+    box-shadow: var(--alt-focus-ring);
   }
 
   :where(.alt-button):is(:disabled, [aria-disabled='true']) {
